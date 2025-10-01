@@ -78,7 +78,7 @@ Použij nástroj [PyInstaller](https://pyinstaller.org/), který z Python skript
 3. Vytvoř spustitelný soubor:
 
    ```bash
-   pyinstaller --onedir --windowed --icon=resources/icon.icns --version-file=resources/revolut-to-homebank.version scr/revolut-to-homebank.py
+   pyinstaller --onedir --windowed --icon=resources/icon.icns --version-file=resources/revolut-to-homebank.version src/revolut-to-homebank.py
    ```
 
    - `--onedir` = vše v jedné složce (rychlejší spuštění než onefile; u MacOS je to jedno, vše je v app bundle)
