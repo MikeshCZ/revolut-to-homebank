@@ -4,34 +4,34 @@ from io import StringIO
 import tkinter as tk
 from tkinter import filedialog, messagebox
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 def extract_transactions_from_revolut_csv(filepath):
     df = pd.read_csv(filepath, encoding='utf-8')
 
     # Očekáváme sloupce: Typ, Produkt, Datum zahájení, Datum dokončení, Popis, Částka, Poplatek, Měna, State, Zůstatek
-    required_columns = ['Datum dokončení', 'Popis', 'Částka', 'Měna', 'Typ']
+    required_columns = ["Completed Date", "Description", "Amount", "Currency", "Type"]
     for col in required_columns:
         if col not in df.columns:
             raise ValueError(f"Chybějící sloupec v CSV: {col}")
 
     # Filtrujeme pouze CZK transakce
-    df = df[df['Měna'] == 'CZK'].copy()
+    df = df[df['Currency'] == 'CZK'].copy()
 
     if df.empty:
         raise ValueError("Nebyly nalezeny žádné CZK transakce.")
 
     # Extrahujeme datum (bereme Datum dokončení)
-    df['date'] = pd.to_datetime(df['Datum dokončení'], errors='coerce').dt.strftime('%Y-%m-%d')
+    df['date'] = pd.to_datetime(df['Completed Date'], errors='coerce').dt.strftime('%Y-%m-%d')
 
     # Připravíme popis
-    df['description'] = df['Popis']
+    df['description'] = df['Description']
 
     # Kategorie z typu transakce
-    df['category'] = df['Typ']
+    df['category'] = df['Type']
 
     # Částka
-    df['amount'] = pd.to_numeric(df['Částka'], errors='coerce')
+    df['amount'] = pd.to_numeric(df['Amount'], errors='coerce')
 
     # Vybereme jen potřebné sloupce
     df = df[['date', 'description', 'category', 'amount']].dropna(subset=['amount', 'date'])
